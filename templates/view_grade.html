@@ -10,12 +10,6 @@
   <p>{{ submission.assignment_title }}</p>
 </div>
 
-<!-- [VULN #1 MARKER] -->
-<div style="background:rgba(239,68,68,.08);border:1px dashed rgba(239,68,68,.3);border-radius:var(--r);padding:1rem;margin-bottom:1.5rem;font-size:.78rem;font-family:'JetBrains Mono',monospace;color:#fca5a5">
-  [VULN IDOR] submission_id={{ submission.id }} — milik: {{ submission.mahasiswa_name }}<br>
-  Akses via URL: /mahasiswa/grades/&lt;submission_id&gt; — tidak ada validasi kepemilikan.
-</div>
-
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
   <div class="card">
     <h3 style="margin-bottom:1rem;font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Informasi Kiriman</h3>
