@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Detail Nilai — EduTask{% endblock %}
+{% block content %}
+<div style="margin-bottom:1.5rem">
+  <a href="{{ url_for('my_grades') }}" style="color:var(--muted);font-size:.85rem;text-decoration:none">← Kembali ke Daftar Nilai</a>
+</div>
+
+<div class="page-header">
+  <h1>Detail Nilai</h1>
+  <p>{{ submission.assignment_title }}</p>
+</div>
+
+<!-- [VULN #1 MARKER] -->
+<div style="background:rgba(239,68,68,.08);border:1px dashed rgba(239,68,68,.3);border-radius:var(--r);padding:1rem;margin-bottom:1.5rem;font-size:.78rem;font-family:'JetBrains Mono',monospace;color:#fca5a5">
+  [VULN IDOR] submission_id={{ submission.id }} — milik: {{ submission.mahasiswa_name }}<br>
+  Akses via URL: /mahasiswa/grades/&lt;submission_id&gt; — tidak ada validasi kepemilikan.
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+  <div class="card">
+    <h3 style="margin-bottom:1rem;font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Informasi Kiriman</h3>
+    <table style="font-size:.88rem">
+      <tr><td style="color:var(--muted);padding:.4rem 0;border:none;width:130px">Submission ID</td>
+          <td style="font-family:'JetBrains Mono',monospace;border:none">#{{ submission.id }}</td></tr>
+      <tr><td style="color:var(--muted);padding:.4rem 0;border:none">Mahasiswa</td>
+          <td style="border:none">{{ submission.mahasiswa_name }}</td></tr>
+      <tr><td style="color:var(--muted);padding:.4rem 0;border:none">File</td>
+          <td style="border:none">{{ submission.original_filename }}</td></tr>
+      <tr><td style="color:var(--muted);padding:.4rem 0;border:none">Dikirim</td>
+          <td style="border:none">{{ submission.submitted_at }}</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:1rem;font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Penilaian</h3>
+    {% if submission.grade %}
+      <div style="text-align:center;padding:1.5rem 0">
+        <div style="font-size:3rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--success)">
+          {{ submission.grade }}
+        </div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem">Nilai</div>
+      </div>
+      {% if submission.feedback %}
+      <hr class="divider">
+      <div>
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:.4rem">Feedback Dosen:</div>
+        <p style="font-size:.9rem;font-style:italic;color:var(--text)">{{ submission.feedback }}</p>
+      </div>
+      {% endif %}
+    {% else %}
+      <div style="text-align:center;padding:2rem;color:var(--muted)">
+        <p>Belum dinilai oleh dosen.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

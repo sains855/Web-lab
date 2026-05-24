@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Mahasiswa — EduTask{% endblock %}
+{% block content %}
+<div class="vuln-banner">
+  ⚠️ <strong>[LAB MODE]</strong> Aplikasi ini mengandung celah keamanan yang disengaja untuk latihan penetration testing.
+</div>
+
+<div class="page-header">
+  <h1>Dashboard Mahasiswa</h1>
+  <p>Halo, {{ session.full_name }}. Berikut daftar tugas yang tersedia.</p>
+</div>
+
+<!-- Quick actions -->
+<div style="margin-bottom:1.5rem;display:flex;gap:.75rem">
+  <a href="{{ url_for('my_grades') }}" class="btn btn-outline btn-sm">📊 Lihat Semua Nilai Saya</a>
+</div>
+
+<!-- Assignments -->
+{% if assignments %}
+<div class="card-grid cols-2">
+  {% for a in assignments %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+      <h3 style="font-size:.95rem;line-height:1.4">{{ a.title }}</h3>
+      {% if a.id in submitted_ids %}
+        <span class="chip chip-green">✓ Terkirim</span>
+      {% else %}
+        <span class="chip chip-red">Belum</span>
+      {% endif %}
+    </div>
+    <p style="font-size:.82rem;margin-bottom:.75rem">{{ a.description[:120] }}…</p>
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:1rem">
+      <span>📅 Deadline: {{ a.deadline }}</span> &nbsp;·&nbsp;
+      <span>👤 {{ a.dosen_name }}</span>
+    </div>
+    <a href="{{ url_for('submit_assignment', assignment_id=a.id) }}"
+       class="btn {% if a.id in submitted_ids %}btn-outline{% else %}btn-primary{% endif %} btn-sm btn-full">
+      {% if a.id in submitted_ids %}🔄 Kirim Ulang{% else %}📤 Upload Jawaban{% endif %}
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:3rem">
+  <p style="color:var(--muted)">Belum ada tugas yang tersedia.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Upload Jawaban — EduTask{% endblock %}
+{% block content %}
+<div style="margin-bottom:1.5rem">
+  <a href="{{ url_for('mahasiswa_dashboard') }}" style="color:var(--muted);font-size:.85rem;text-decoration:none">← Kembali ke Dashboard</a>
+</div>
+
+<div class="page-header">
+  <h1>Upload Jawaban</h1>
+  <p>{{ assignment.title }}</p>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start" class="responsive-grid">
+  <!-- Assignment info -->
+  <div class="card">
+    <h3 style="margin-bottom:.75rem;font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Detail Tugas</h3>
+    <p style="font-size:.9rem;line-height:1.7;margin-bottom:1rem">{{ assignment.description }}</p>
+    <hr class="divider">
+    <div style="font-size:.82rem;color:var(--muted)">
+      <div>📅 Deadline: <strong style="color:var(--warning)">{{ assignment.deadline }}</strong></div>
+      <div style="margin-top:.3rem">👤 Dosen: {{ assignment.dosen_name }}</div>
+    </div>
+  </div>
+
+  <!-- Upload form -->
+  <div class="card">
+    <h3 style="margin-bottom:1rem">Upload File Jawaban</h3>
+
+    <!-- [VULN #2 MARKER] Tidak ada pembatasan tipe file -->
+    <div style="background:rgba(239,68,68,.08);border:1px dashed rgba(239,68,68,.3);border-radius:var(--r);padding:1rem;margin-bottom:1.2rem;font-size:.78rem;font-family:'JetBrains Mono',monospace;color:#fca5a5">
+      [VULN] Semua tipe file diterima — tidak ada validasi ekstensi.
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label class="form-label">Pilih File</label>
+        <input type="file" name="file" class="form-control" required>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:.4rem">
+          Tidak ada pembatasan format file (untuk tujuan lab).
+        </p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">
+        📤 Kirim Jawaban
+      </button>
+    </form>
+  </div>
+</div>
+
+<style>
+@media (max-width: 640px) {
+  .responsive-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+{% endblock %}

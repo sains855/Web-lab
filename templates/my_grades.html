@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Nilai Saya — EduTask{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Nilai Saya</h1>
+  <p>Riwayat pengiriman dan nilai tugas Anda.</p>
+</div>
+
+<div class="card">
+  {% if submissions %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Sub. ID</th>
+          <th>Tugas</th>
+          <th>Deadline</th>
+          <th>Dikirim</th>
+          <th>Nilai</th>
+          <th>Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in submissions %}
+        <tr>
+          <td style="font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:.8rem">#{{ s.id }}</td>
+          <td style="font-weight:500">{{ s.assignment_title }}</td>
+          <td style="color:var(--muted);font-size:.82rem">{{ s.deadline }}</td>
+          <td style="color:var(--muted);font-size:.82rem">{{ s.submitted_at[:16] }}</td>
+          <td>
+            {% if s.grade %}
+              <span class="chip chip-green">{{ s.grade }}</span>
+            {% else %}
+              <span class="chip chip-yellow">Menunggu</span>
+            {% endif %}
+          </td>
+          <td>
+            <!-- [VULN #1] URL mengandung submission_id yang bisa di-enumerate -->
+            <a href="{{ url_for('view_grade', submission_id=s.id) }}" class="btn btn-outline btn-sm">
+              Lihat Detail
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:3rem;color:var(--muted)">
+    <p>Anda belum mengirimkan tugas apapun.</p>
+  </div>
+  {% endif %}
+</div>
+
+<div style="margin-top:1rem">
+  <a href="{{ url_for('mahasiswa_dashboard') }}" class="btn btn-outline btn-sm">← Kembali ke Dashboard</a>
+</div>
+{% endblock %}

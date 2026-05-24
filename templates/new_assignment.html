@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Tugas Baru — EduTask{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Buat Tugas Baru</h1>
+  <p>Isi detail tugas yang akan diberikan kepada mahasiswa.</p>
+</div>
+
+<div class="card" style="max-width:640px">
+  <form method="POST">
+    <div class="form-group">
+      <label class="form-label">Judul Tugas</label>
+      <input type="text" name="title" class="form-control" placeholder="contoh: Tugas 1 - Analisis Algoritma" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Deskripsi / Instruksi</label>
+      <textarea name="description" class="form-control" rows="6" placeholder="Jelaskan instruksi tugas secara detail…" required></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Deadline</label>
+      <input type="date" name="deadline" class="form-control" required>
+    </div>
+    <hr class="divider">
+    <div style="display:flex;gap:.75rem">
+      <button type="submit" class="btn btn-primary">Simpan Tugas</button>
+      <a href="{{ url_for('dosen_dashboard') }}" class="btn btn-outline">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
